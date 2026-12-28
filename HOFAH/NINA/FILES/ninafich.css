@@ -1,16 +1,4 @@
-@media (max-width: 800px) {
-  .ninaweapbox,
-  #expedtab.nina .exphtw {
-    max-width: 100%;
-    margin-bottom: 0;
-  }
-  #expedtab.nina .exphicons {
-    padding: 0;
-    justify-content: space-around;
-    gap: var(--paddclamp7);
-    height: auto;
-  }
-}
+/* EXPEDIENTE */
 
 #expedtab.nina {
   .expzone:not([data-tab="rpg"]) {
@@ -210,5 +198,22 @@
         color: #999;
       }
     }
+  }
+}
+
+
+/* MEDIA */
+
+@media (max-width: 800px) {
+  .ninaweapbox,
+  #expedtab.nina .exphtw {
+    max-width: 100% !important;
+    margin-bottom: 0 !important;
+  }
+  #expedtab.nina .exphicons {
+    padding: 0 !important;
+    justify-content: space-around !important;
+    gap: var(--paddclamp7) !important;
+    min-height: auto !important;
   }
 }

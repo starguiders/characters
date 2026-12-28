@@ -1,7 +1,12 @@
+/* GENERAL */
+
 .kit {
   --fo1: "kit";
   --fo2: "kit deco";
 }
+
+
+/* FIRMA */
 
 #kitsig {
   width: 290px;

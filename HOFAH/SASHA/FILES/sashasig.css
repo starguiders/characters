@@ -1,3 +1,5 @@
+/* GENERAL */
+
 .sasha {
   --fo1: "sasha";
   --fo2: "sasha swash1";
@@ -5,6 +7,9 @@
   --fo4: "Work Sans";
   --fo5: "Crimson Text";
 }
+
+
+/* FIRMA */
 
 #sashasig {
   width: 320px;
