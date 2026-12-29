@@ -5,8 +5,8 @@
   border: none;
   container: ninapostcont / inline-size;
   .tbroltit {
-    min-height: auto !important;
-    gap: var(--gap1);
+    min-height: clamp(4rem, 11vw, var(--fs-icons)) !important;
+    gap: var(--gap2);
     > b {
       font: 600 var(--fo-h2-clamp) var(--fo1);
       line-height: 110%;
@@ -106,9 +106,6 @@
   .tabcomdata > i {
     border-radius: 100%;
     background: transparent;
-    &:before {
-      font-family: var(--fa-family-sharp);
-    }
   }
   .tbcmdtinfo {
     span {
@@ -206,7 +203,7 @@
       text-transform: uppercase;
       font-weight: 800;
       color: var(--txt2);
-      text-decoration: underline solid var(--accent) 1px;
+      text-decoration: underline solid var(--group) 1px;
       text-underline-offset: 3px;
       font-size: var(--fs-smaller);
       font-family: var(--fo1);
