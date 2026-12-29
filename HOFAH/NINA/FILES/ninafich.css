@@ -77,8 +77,8 @@
       }
       > u {
         text-transform: uppercase;
-        font-family: var(--fo2);
-        font-size: var(--fs-small);
+        font-family: var(--fo1);
+        font-size: var(--fs-smaller);
         font-weight: 800;
         color: var(--txt1);
         text-decoration: underline solid var(--group) 1px;
@@ -130,9 +130,9 @@
         }
         u {
           text-decoration: none;
-          font: 700 var(--fs-smaller) var(--fo2);
+          font: 700 var(--fs-smaller) var(--fo1);
           letter-spacing: 0;
-          color: var(--txt3);
+          color: var(--txt2);
         }
       }
       &:not(:has(b)) > em {

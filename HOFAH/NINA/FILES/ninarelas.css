@@ -16,7 +16,6 @@
   width: 100%;
 }
 
-
 /* RELACIONES */
 
 #ninarelas {
@@ -53,27 +52,27 @@
   }
   .ninarlschars {
     grid-area: ninacharsrelas;
-    border: 30px solid #000;
-    border-right-width: 15px;
-    padding-right: 15px;
-    height: 495px;
+    border: var(--paddclamp5) solid #000;
+    border-right-width: calc(var(--paddclamp5) / 2);
+    padding-right: calc(var(--paddclamp5) / 2);
+    height: 35.357rem;
     overflow: auto;
     display: flex;
     flex-flow: row wrap;
-    gap: 20px;
+    gap: var(--paddclamp7);
     justify-content: center;
     .ninarlcchar {
       flex: 1 0 31%;
       justify-content: center;
       align-items: center;
-      height: 208px;
+      height: 14.857rem;
       outline: var(--border1);
       outline-offset: -1px;
-      border: 12px solid #000;
+      border: var(--gap3) solid #000;
       position: relative;
       max-width: 21.429rem;
       min-width: 14.286rem;
-      padding: 12px;
+      padding: var(--gap3);
       flex-direction: column-reverse;
       &:before {
         content: "";
@@ -81,7 +80,7 @@
         z-index: 1;
         width: 100%;
         height: 100%;
-        background: var(--acentito);
+        background: var(--group);
         mix-blend-mode: multiply;
         opacity: 0;
       }
@@ -103,8 +102,8 @@
         align-items: center;
         &:before {
           content: "X";
-          color: var(--tacentito);
-          font: 300 110px "Font Awesome 6 Sharp";
+          color: var(--tgroup);
+          font: 300 7.2rem var(--fa-family-sharp);
           opacity: 0.4;
           font-style: normal;
           transition: 0.6s;
@@ -117,7 +116,7 @@
         opacity: 0;
       }
       > a {
-        font: 500 22px "Tourney", sans-serif;
+        font: 500 var(--fs-h4) var(--fo1);
         text-transform: lowercase;
         color: var(--txt1);
         line-height: 100%;
@@ -125,11 +124,11 @@
       }
       > em {
         text-transform: uppercase;
-        font: 800 10px "JetBrains Mono", monospace;
+        font: 800 var(--fs-smallest) var(--fo1);
         line-height: 100%;
         color: #848484;
         display: block;
-        margin-bottom: 3px;
+        margin-bottom: var(--gap0);
         letter-spacing: 0.5px;
       }
       &:hover {
@@ -158,80 +157,6 @@
       &.relotr i:before {
         content: "\f007";
       }
-
-      /* Grupos */
-      &.nemesis {
-        --acentito: var(--nemesis);
-        --tacentito: var(--tnemesis);
-      }
-      &.tyche {
-        --acentito: var(--tyche);
-        --tacentito: var(--ttyche);
-      }
-      &.afrodita {
-        --acentito: var(--afrodita);
-        --tacentito: var(--tafrodita);
-      }
-      &.dioniso {
-        --acentito: var(--dioniso);
-        --tacentito: var(--tdioniso);
-      }
-      &.hades {
-        --acentito: var(--hades);
-        --tacentito: var(--thades);
-      }
-      &.hecate {
-        --acentito: var(--hecate);
-        --tacentito: var(--thecate);
-      }
-      &.poseidon {
-        --acentito: var(--poseidon);
-        --tacentito: var(--tposeidon);
-      }
-      &.hypnos {
-        --acentito: var(--hypnos);
-        --tacentito: var(--thypnos);
-      }
-      &.khione {
-        --acentito: var(--khione);
-        --tacentito: var(--tkhione);
-      }
-      &.hebe {
-        --acentito: var(--hebe);
-        --tacentito: var(--thebe);
-      }
-      &.atenea {
-        --acentito: var(--atenea);
-        --tacentito: var(--tatenea);
-      }
-      &.demeter {
-        --acentito: var(--demeter);
-        --tacentito: var(--tdemeter);
-      }
-      &.iris {
-        --acentito: var(--iris);
-        --tacentito: var(--tiris);
-      }
-      &.hermes {
-        --acentito: var(--hermes);
-        --tacentito: var(--thermes);
-      }
-      &.apolo {
-        --acentito: var(--apolo);
-        --tacentito: var(--tapolo);
-      }
-      &.zeus {
-        --acentito: var(--zeus);
-        --tacentito: var(--tzeus);
-      }
-      &.hefesto {
-        --acentito: var(--hefesto);
-        --tacentito: var(--thefesto);
-      }
-      &.ares {
-        --acentito: var(--ares);
-        --tacentito: var(--tares);
-      }
     }
   }
   .ninarlslege {
@@ -241,11 +166,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: start;
-    padding: 15px;
-    gap: 15px;
+    padding: var(--paddclamp8);
+    gap: var(--paddclamp8);
     a {
       text-transform: uppercase;
-      font-size: 20px;
+      font-size: var(--fs-h5);
       line-height: 100%;
       color: var(--group);
       text-decoration: none !important;
@@ -260,7 +185,7 @@
       flex: 1;
       text-align: right;
       text-transform: uppercase;
-      font: 600 13px "Sofia Sans Condensed";
+      font: 600 var(--fs-text) var(--fo3);
       font-style: italic;
       letter-spacing: 2.5px;
       color: #848484;
@@ -270,7 +195,7 @@
 
 /* MEDIA */
 
-@container ninacont (max-width: 450px) {
+@container ninacont (max-width: 32.143rem) {
   #ninarelas {
     grid-template-rows: 4.286rem auto;
     grid-template-columns: auto;
@@ -288,7 +213,7 @@
       }
     }
     .ninarlschars {
-      height: 725px;
+      height: 51.786rem;
       .ninarlcchar {
         flex: 1 0 100%;
         max-width: 100%;
@@ -297,7 +222,7 @@
   }
 }
 
-@container ninacont (max-width: 400px) {
+@container ninacont (max-width: 28.571rem) {
   #ninarelas .ninarlslege > em {
     display: none !important;
   }

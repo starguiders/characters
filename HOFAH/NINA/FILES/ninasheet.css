@@ -16,7 +16,6 @@
   width: 100%;
 }
 
-
 /* HOJA RPG */
 
 #ninasheet {
@@ -26,8 +25,10 @@
   margin: 0 auto;
   display: grid;
   gap: 0;
-  grid-template-columns: minmax(14.286rem, 1fr) 1px minmax(14.286rem, 0.55fr) 4.286rem;
-  grid-template-rows: 90px 165px 240px;
+  grid-template-columns:
+    minmax(14.286rem, 1fr) 1px minmax(14.286rem, 0.55fr)
+    4.286rem;
+  grid-template-rows: 6.429rem 11.786rem 17.143rem;
   grid-template-areas:
     "ninastatssheet ninalinesheet ninatodosheet ninalegesheet"
     "ninadeetssheet ninalinesheet ninatodosheet ninalegesheet"
@@ -58,20 +59,20 @@
   .ninasheetline {
     grid-area: ninalinesheet;
     background: var(--border1-c);
-    margin: 30px 0;
+    margin: var(--paddclamp5) 0;
   }
   .ninasheetstats {
     grid-area: ninastatssheet;
     justify-content: space-between;
     align-items: center;
-    padding: 30px 30px 15px;
-    gap: 15px;
+    padding: var(--paddclamp5) var(--paddclamp5) calc(var(--paddclamp5) / 2);
+    gap: calc(var(--paddclamp5) / 2);
     > em {
       text-transform: uppercase;
       text-align: center;
       display: flex;
       flex-direction: column;
-      font: 700 13px "Sofia Sans", sans-serif;
+      font: 700 var(--fs-text) var(--fo4);
       color: var(--txt1);
       flex: 1;
       align-self: stretch;
@@ -87,13 +88,13 @@
         border-left: 1px solid #ffffff26;
         border-right: 1px solid #ffffff26;
         line-height: 100%;
-        padding: 1px 8px;
+        padding: var(--gap0) var(--gap2);
       }
       > span {
         position: relative;
         z-index: 0;
-        font-size: 55px;
-        font-family: "Tourney", sans-serif;
+        font-size: var(--fs-h2);
+        font-family: var(--fo1);
         color: var(--group);
         opacity: 0.3;
         line-height: 100%;
@@ -101,9 +102,9 @@
     }
   }
   .ninasheetdeets {
-    padding: 15px 30px 30px;
+    padding: calc(var(--paddclamp5) / 2) var(--paddclamp5) var(--paddclamp5);
     grid-area: ninadeetssheet;
-    gap: 20px;
+    gap: var(--paddclamp7);
     flex-wrap: wrap;
     > em {
       flex: 1 0 30%;
@@ -112,12 +113,13 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
-      gap: 5px;
+      padding: var(--gap2);
+      gap: var(--gap0);
       text-transform: uppercase;
       color: #848484;
-      font: 400 12px "Sofia Sans Condensed", sans-serif;
+      font: 400 var(--fs-small) var(--fo3);
       letter-spacing: 1px;
+
       > b {
         color: var(--group);
         font-weight: 900;
@@ -127,27 +129,33 @@
   .ninasheetrules {
     grid-area: ninarulessheet;
     overflow: auto;
-    border: 30px solid #000;
+    border: var(--paddclamp5) solid #000;
     border-top-width: 0;
-    border-right-width: 15px;
-    padding-right: 15px;
+    border-right-width: calc(var(--paddclamp5) / 2);
+    padding-right: calc(var(--paddclamp5) / 2);
     text-align: justify;
-    font: 300 13px "Sofia Sans", sans-serif;
+    font: 300 var(--fs-text) var(--fo4);
     color: var(--txt2);
-    line-height: 150%;
+    line-height: 144.3%;
     letter-spacing: 0.1px;
+
     > b {
       color: var(--tgroup);
       float: left;
-      font: 800 20px "JetBrains Mono";
+      font: 800 var(--fs-h5) var(--fo2);
       display: flex;
       justify-content: center;
       align-items: center;
       text-align: center;
-      height: calc(20px * 1.8);
+      height: calc(var(--fs-h5) * 2);
       border-right: var(--border1);
-      padding-right: 10px;
-      margin-right: 10px;
+      padding-right: var(--gap3);
+      margin-right: var(--gap3);
+    }
+    > strong {
+      text-transform: uppercase;
+      font-weight: 900;
+      font-size: var(--fs-small);
     }
     > i {
       font-style: italic;
@@ -158,7 +166,7 @@
     strike {
       text-decoration-color: var(--group);
       text-transform: uppercase;
-      font: 600 10.5px "JetBrains Mono", monospace;
+      font: 800 var(--fs-smaller) var(--fo1);
     }
     > u {
       color: var(--txt1);
@@ -177,18 +185,18 @@
   .ninasheettodo {
     grid-area: ninatodosheet;
     overflow: auto;
-    border: 30px solid #000;
-    border-right-width: 15px;
-    padding-right: 15px;
-    gap: 6px;
+    border: var(--paddclamp5) solid #000;
+    border-right-width: calc(var(--paddclamp5) / 2);
+    padding-right: calc(var(--paddclamp5) / 2);
+    gap: var(--gap2);
     > h4 {
       text-transform: lowercase;
-      font: 600 30px "Tourney", sans-serif;
+      font: 600 var(--fo-h3-clamp) var(--fo1);
       color: var(--txt1);
       margin: 0 !important;
       line-height: 100%;
       &:not(:first-of-type) {
-        margin-top: 18px !important;
+        margin-top: var(--paddclamp8) !important;
       }
     }
     > div {
@@ -196,9 +204,9 @@
       display: block;
       text-transform: uppercase;
       > i {
-        font: 300 10px "Font Awesome 6 Sharp";
+        font: 300 var(--fs-smallest) var(--fa-family-sharp);
         color: var(--txt1);
-        margin-right: 4px;
+        margin-right: var(--gap1);
       }
       &.nstdcomp > i:before {
         content: "\f00c";
@@ -210,7 +218,7 @@
         content: "\e59b";
       }
       > b {
-        font: 900 13px "Sofia Sans", sans-serif;
+        font: 900 var(--fs-text) var(--fo4);
         color: var(--group);
         line-height: 100%;
         margin-bottom: -1px !important;
@@ -218,19 +226,21 @@
       > em {
         display: block;
         border-left: var(--border1);
-        font: 500 11px "Sofia Sans Condensed", sans-serif;
+        font: 500 var(--fs-smaller) var(--fo3);
         color: #848484;
         letter-spacing: 1px;
-        padding: 1px 0 1px 7px;
+        padding: 0.05rem 0 0.05rem var(--gap2);
         line-height: 130%;
-        margin-top: 4px;
+        margin-top: var(--gap0);
+
         > a {
           text-decoration: none !important;
           background: var(--group);
           color: #000;
           font-weight: 800;
-          padding: 0 3px;
-          font-size: 10px;
+          padding: 0 var(--gap0);
+          font-size: var(--fs-smallest);
+          box-decoration-break: clone;
         }
       }
     }
@@ -242,11 +252,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: start;
-    padding: 15px;
-    gap: 15px;
+    padding: var(--paddclamp8);
+    gap: var(--paddclamp8);
     a {
       text-transform: uppercase;
-      font-size: 20px;
+      font-size: var(--fs-h5);
       line-height: 100%;
       color: var(--group);
       text-decoration: none !important;
@@ -261,7 +271,7 @@
       flex: 1;
       text-align: right;
       text-transform: uppercase;
-      font: 600 13px "Sofia Sans Condensed";
+      font: 600 var(--fs-text) var(--fo3);
       font-style: italic;
       letter-spacing: 2.5px;
       color: #848484;
@@ -271,10 +281,12 @@
 
 /* MEDIA */
 
-@container ninacont (max-width: 900px) {
+@container ninacont (max-width: 64.286rem) {
   #ninasheet {
-    grid-template-rows: 180px auto 240px;
-    grid-template-columns: minmax(14.286rem, 1fr) 1px minmax(14.286rem, 0.65fr) 4.286rem;
+    grid-template-rows: 12.857rem auto 17.143rem;
+    grid-template-columns:
+      minmax(14.286rem, 1fr) 1px minmax(14.286rem, 0.65fr)
+      4.286rem;
     .ninasheetstats {
       flex-wrap: wrap;
       > em {
@@ -288,44 +300,44 @@
       }
     }
     .ninasheettodo {
-      height: 650px;
+      height: 46.429rem;
     }
   }
 }
 
-@container ninacont (max-width: 650px) {
+@container ninacont (max-width: 46.429rem) {
   #ninasheet {
-    grid-template-columns: minmax(14.286rem, 1fr) 1px 130px 4.286rem;
-    grid-template-rows: 220px auto auto;
+    grid-template-columns: minmax(14.286rem, 1fr) 1px 9.286rem 4.286rem;
+    grid-template-rows: 15.714rem auto auto;
     grid-template-areas:
       "ninarulessheet ninalinesheet ninastatssheet ninalegesheet"
       "ninadeetssheet ninalinesheet ninastatssheet ninalegesheet"
       "ninatodosheet ninalinesheet ninastatssheet ninalegesheet";
     .ninasheetstats {
       flex-flow: column nowrap;
-      padding-bottom: 30px;
+      padding-bottom: var(--paddclamp5);
       > em {
         flex: 1;
       }
     }
     .ninasheetrules {
-      border-top-width: 30px;
-      border-bottom-width: 15px;
+      border-top-width: var(--paddclamp5);
+      border-bottom-width: calc(var(--paddclamp5) / 2);
     }
     .ninasheetdeets {
       padding-bottom: 0;
     }
     .ninasheettodo {
-      height: 285px;
-      border-bottom-width: 30px;
+      height: 20.357rem;
+      border-bottom-width: var(--paddclamp5);
     }
   }
 }
 
-@container ninacont (max-width: 550px) {
+@container ninacont (max-width: 39.286rem) {
   #ninasheet {
     grid-template-columns: minmax(14.286rem, 1fr) 4.286rem;
-    grid-template-rows: auto 220px auto 1px auto;
+    grid-template-rows: auto 15.714rem auto 1px auto;
     grid-template-areas:
       "ninastatssheet ninalegesheet"
       "ninadeetssheet ninalegesheet"
@@ -334,25 +346,25 @@
       "ninatodosheet ninalegesheet";
     .ninasheetstats {
       flex-flow: row wrap;
-      padding-bottom: 15px !important;
+      padding-bottom: calc(var(--paddclamp5) / 2) !important;
       > em {
         flex: 1 0 30%;
       }
     }
     .ninasheetrules {
-      height: 220px;
-      border-bottom-width: 30px;
+      height: 16.4em;
+      border-bottom-width: var(--paddclamp5);
     }
     .ninasheetline {
-      margin: 0 30px;
+      margin: 0 var(--paddclamp5);
     }
   }
 }
 
-@container ninacont (max-width: 450px) {
+@container ninacont (max-width: 32.143rem) {
   #ninasheet {
     grid-template-columns: minmax(14.286rem, 1fr);
-    grid-template-rows: 4.286rem auto 220px auto 1px auto;
+    grid-template-rows: 4.286rem auto 15.714rem auto 1px auto;
     grid-template-areas:
       "ninalegesheet"
       "ninastatssheet"
@@ -373,7 +385,7 @@
   }
 }
 
-@container ninacont (max-width: 400px) {
+@container ninacont (max-width: 28.571rem) {
   #ninasheet .ninasheetlege > em {
     display: none !important;
   }

@@ -78,8 +78,8 @@
 
 @media (max-width: 570px) {
   .tabrol2.nina .tbrolinfo {
-    padding-bottom: 30px !important;
-    min-height: 65px;
+    padding-bottom: var(--padclamp5) !important;
+    min-height: 4.643rem;
   }
 }
 

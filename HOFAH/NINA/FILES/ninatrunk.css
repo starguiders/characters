@@ -16,7 +16,6 @@
   width: 100%;
 }
 
-
 /* BAÚL */
 
 #ninabaul {
@@ -56,6 +55,7 @@
       line-height: 100%;
       color: var(--txt3);
       text-decoration: underline solid var(--tgroup) 1px;
+
       &:hover {
         text-decoration-color: var(--group);
         color: var(--txt1);
@@ -82,7 +82,6 @@
     align-items: center;
     gap: var(--paddclamp8);
     container: ninabfacts / inline-size;
-
     > div {
       flex: 1 0 21%;
       display: flex;
@@ -92,7 +91,6 @@
       text-align: center;
       text-transform: uppercase;
       gap: var(--gap1);
-
       > strong {
         font: 900 var(--fs-small) var(--fo4);
         color: var(--group);
@@ -125,13 +123,12 @@
     color: var(--txt2);
     line-height: 134.5% !important;
     border-top-width: var(--paddclamp8);
-
     > b {
       text-transform: uppercase;
-      font: 900 calc(var(--fs-text) - 0.3rem) var(--fo2);
+      font: 900 calc(var(--fs-text) - 0.3rem) var(--fo1);
       color: #000;
       background: var(--group);
-      padding: calc(var(--gap0) / 4) var(--gap0);
+      padding: calc(var(--gap0) / 2.5) var(--gap0);
     }
   }
   @supports not selector(::-webkit-scrollbar) {
@@ -335,7 +332,6 @@
     }
   }
 }
-
 
 /* MEDIA */
 

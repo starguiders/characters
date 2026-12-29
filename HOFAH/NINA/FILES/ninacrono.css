@@ -2,7 +2,8 @@
 
 .post:has(#ninacrono) {
   .postprofile,
-  .phmain {
+  .phmain,
+  .sigcont {
     display: none !important;
   }
   .postheader {
@@ -15,7 +16,6 @@
   width: 100%;
 }
 
-
 /* CRONOLOGIA */
 
 #ninacrono {
@@ -25,7 +25,9 @@
   margin: 0 auto;
   display: grid;
   gap: 0;
-  grid-template-columns: minmax(14.286rem, 1fr) 1px minmax(14.286rem, 1fr) 4.286rem;
+  grid-template-columns:
+    minmax(14.286rem, 1fr) 1px minmax(14.286rem, 1fr)
+    4.286rem;
   grid-template-areas: "ninaleftcrono ninalinecrono ninarightcrono ninalegendcrono";
   br {
     display: none !important;
@@ -58,22 +60,22 @@
   }
   .ninacroleft,
   .ninacroright {
-    border: 30px solid #000;
-    border-right-width: 15px;
-    padding-right: 15px;
-    height: 495px;
+    border: var(--paddclamp5) solid #000;
+    border-right-width: calc(var(--paddclamp5) / 2);
+    padding-right: calc(var(--paddclamp5) / 2);
+    height: 35.357rem;
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: calc(var(--paddclamp5) / 2);
     h4 {
       text-transform: lowercase;
       color: var(--txt1);
-      font: 600 35px "Tourney", sans-serif;
+      font: 600 var(--fo-h3-clamp) var(--fo1);
       line-height: 80%;
       margin: 0 !important;
       &:not(:first-of-type) {
-        margin-top: 20px !important;
+        margin-top: var(--paddclamp7) !important;
       }
     }
     h5 {
@@ -81,28 +83,28 @@
       color: var(--back1);
       background: var(--group);
       width: fit-content;
-      margin: 10px 0 0 !important;
-      font: 800 12px "Sofia Sans", sans-serif;
+      margin: var(--gap2) 0 0 !important;
+      font: 800 var(--fs-small) var(--fo4);
       line-height: 100%;
-      padding: 3px 4px;
+      padding: var(--gap0) var(--gap1);
       letter-spacing: 0.5px;
     }
     > div {
       text-transform: uppercase;
       > i {
         color: var(--txt1);
-        font-size: 10px;
+        font-size: var(--fs-smallest);
         float: left;
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-right: 8px;
-        margin-left: 3px;
-        margin-top: 1px;
+        margin-right: var(--gap1);
+        margin-left: var(--gap0);
+        margin-top: 0.1rem;
       }
       > a {
         text-decoration: none !important;
-        font: 900 12px "JetBrains Mono", monospace;
+        font: 900 var(--fs-small) var(--fo1);
         color: var(--group);
         line-height: 100%;
         &:hover {
@@ -110,11 +112,11 @@
         }
       }
       > em {
-        font: 500 12px "Sofia Sans Condensed", sans-serif;
-        line-height: 100%;
+        font: 500 var(--fs-smaller) var(--fo3);
+        line-height: 100% !important;
         border-top: var(--border1);
         border-bottom: var(--border1);
-        padding: 6px 3px;
+        padding: var(--gap1) var(--gap0);
         width: fit-content !important;
         color: #848484;
         letter-spacing: 1px;
@@ -122,11 +124,12 @@
         flex-wrap: wrap;
         justify-content: flex-start;
         align-items: center;
-        gap: 5px;
-        margin-top: 5px;
+        gap: var(--gap1);
+        margin-top: var(--gap1);
+
         > i {
           color: var(--txt3);
-          font-size: 9px;
+          font-size: 0.7rem;
           line-height: 100%;
         }
       }
@@ -135,7 +138,7 @@
   .ninacroline {
     grid-area: ninalinecrono;
     background: var(--border1-c);
-    margin: 30px 0;
+    margin: var(--paddclamp5) 0;
   }
   .ninacrolegend {
     grid-area: ninalegendcrono;
@@ -144,11 +147,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: start;
-    padding: 15px;
-    gap: 15px;
+    padding: var(--paddclamp8);
+    gap: var(--paddclamp8);
     a {
       text-transform: uppercase;
-      font-size: 20px;
+      font-size: var(--fs-h5);
       line-height: 100%;
       color: var(--group);
       text-decoration: none !important;
@@ -163,7 +166,7 @@
       flex: 1;
       text-align: right;
       text-transform: uppercase;
-      font: 600 13px "Sofia Sans Condensed";
+      font: 600 var(--fs-text) var(--fo3);
       font-style: italic;
       letter-spacing: 2.5px;
       color: #848484;
@@ -173,7 +176,7 @@
 
 /* MEDIA */
 
-@container ninacont (max-width: 700px) {
+@container ninacont (max-width: 50rem) {
   #ninacrono {
     grid-template-rows: auto 1px auto;
     grid-template-columns: minmax(14.286rem, 1fr) 4.286rem;
@@ -183,15 +186,15 @@
       "ninarightcrono ninalegendcrono";
     .ninacroleft,
     .ninacroright {
-      height: 330px;
+      height: 23.571rem;
     }
     .ninacroline {
-      margin: 0 30px;
+      margin: 0 var(--paddclamp5);
     }
   }
 }
 
-@container ninacont (max-width: 450px) {
+@container ninacont (max-width: 32.143rem) {
   #ninacrono {
     grid-template-rows: 4.286rem auto 1px auto;
     grid-template-columns: minmax(14.286rem, 1fr);
@@ -213,7 +216,7 @@
   }
 }
 
-@container ninacont (max-width: 400px) {
+@container ninacont (max-width: 28.571rem) {
   #ninacrono .ninacrolegend > em {
     display: none !important;
   }
