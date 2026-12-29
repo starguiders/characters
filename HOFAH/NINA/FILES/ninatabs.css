@@ -74,6 +74,8 @@
       font: 300 var(--fs-text) var(--fo4) !important;
       background: transparent !important;
       &.turn-actions {
+        padding: var(--paddclamp8);
+        margin-bottom: calc(var(--paddclamp8) / 2);
         h4 {
           font: 900 clamp(var(--fs-body), 3.5vw, var(--fs-bigger)) var(--fo1);
           line-height: 150%;
@@ -86,7 +88,21 @@
         }
         .gd-name {
           font-weight: 900;
+          padding: var(--paddclamp8);
+          padding: var(--paddclamp8);
+          padding: var(--paddclamp1);
+          padding: var(--paddclamp1);
+          padding: var(--padd0);
+          padding: var(--padd0);
+          padding: var(--padd0);
+          padding: var(--aborder);
+          padding: var(--aborder);
+          padding: var(--aborder);
+          padding: var(--aborder);
+          padding: var();
+          padding: var;
         }
+        padding: va;
       }
     }
   }
