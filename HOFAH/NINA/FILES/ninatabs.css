@@ -96,24 +96,33 @@
   container: ninapostcont / inline-size;
 }
 
-/* TABLILLA DE COMBATE */
+/* TABLILLAS DE COMBATE */
 
+.tabcombatfull.nina #tabcombatmn,
+.tabcombatfull.nina #tabcombatpj,
 #tabcombatpj.nina {
   background: #000;
   border: none;
   .tabcomdata > i {
     border-radius: 100%;
     background: transparent;
+    &:before {
+      font-family: var(--fa-family-sharp);
+    }
   }
   .tbcmdtinfo {
-    text-transform: uppercase;
-    font: 800 var(--fs-smaller) var(--fo2);
-    line-height: 100%;
+    span {
+      text-transform: uppercase;
+      font: 900 var(--fs-smaller) var(--fo1);
+      line-height: 100%;
+    }
   }
   .tbcmdtname > b {
-    font: 500 var(--fs-h4) var(--fo1);
     line-height: 100%;
     text-shadow: none;
+    font-weight: 900;
+    font-family: var(--fo1);
+    font-size: var(--fo-h4-clamp);
   }
   .tbcmdtinfo:before {
     opacity: 0.7;
@@ -124,94 +133,22 @@
     border-radius: 0;
     outline: 1px solid var(--border1-c);
     outline-offset: -1px;
-    border-width: 5px;
+    border-width: var(--gap0);
   }
   #tbcmblbar {
     border-radius: 0;
     opacity: 0.7;
   }
-  .tabcomstats > div {
-    border-radius: 0;
-    border-color: var(--border1-c);
-    border-top-color: var(--accent);
-    > b {
-      font: 800 var(--fs-text) var(--fo4);
-      line-height: 100%;
-    }
-    > i {
-      font: 800 var(--fs-small) var(--fo3);
-      line-height: 100%;
-    }
-  }
-  .tabcomcalcs {
-    border-radius: 0;
-    background: #000;
-    border-color: #000;
-    font: 300 var(--fs-text) var(--fo4);
-    line-height: 110%;
-    color: var(--txt3);
-  }
-  .tabcotskills {
-    border-color: var(--border1-c);
-    font: 300 var(--fs-text) var(--fo4);
-    line-height: 125%;
-    h3 {
-      font: 900 var(--fs-bigger) var(--fo1) !important;
-    }
-    h4.post-content {
-      font: 900 var(--fs-body) var(--fo4) !important;
-    }
-  }
-  .tbctbl,
-  .tbctesta {
-    font: 400 var(--fs-text) var(--fo4);
-    line-height: 125%;
-    i {
-      font-weight: 500;
-      font-family: var(--fo3);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      line-height: inherit;
-    }
-  }
-  .tbctbl:before {
-    border-radius: 0;
-    font: 800 var(--fs-smaller) var(--fo2);
-    margin-top: 0;
-    padding: 3px 5px;
-    line-height: 100%;
-  }
-}
-
-/* TABLILLA DE COMBATE: FULLY LOADED */
-
-.tabcombatfull:has(#tabcombatpj.nina) #tabcombatmn {
-  background: #000;
-  border: none;
-  .tabcomdata > i {
-    border-radius: 100%;
-    background: transparent;
-  }
-  .tbcmdtinfo {
-    text-transform: uppercase;
-    font: 800 var(--fs-smaller) var(--fo2);
-    line-height: 100%;
-  }
-  .tbcmdtname > b {
-    font: 300 var(--fs-bigger) var(--fo1);
-    line-height: 100%;
-    text-shadow: none;
-  }
   .tabcommlife {
     border-radius: 0;
     outline: 1px solid var(--border1-c);
     outline-offset: -1px;
-    border-width: 5px;
+    border-width: var(--gap1);
     border-color: var(--back1);
     background: var(--back2);
   }
   #tbcmmlbar:after {
-    font: 700 var(--fs-small) var(--fo3);
+    font: 700 var(--fs-smaller) var(--fo3);
     letter-spacing: 1px;
   }
   .tabcomstats > div {
@@ -232,7 +169,7 @@
     background: #000;
     border-color: #000;
     font: 300 var(--fs-text) var(--fo4);
-    line-height: 110%;
+    line-height: 115%;
     color: var(--txt3);
   }
   .tabcotskills {
@@ -249,20 +186,37 @@
   .tbctbl,
   .tbctesta {
     font: 400 var(--fs-text) var(--fo4);
-    line-height: 125%;
+    line-height: 135%;
+    &:before {
+      border-radius: 0 !important;
+      font: 800 var(--fs-smallest) var(--fo1);
+      margin-top: 0;
+      padding: 0.25rem var(--gap1);
+      line-height: 100%;
+    }
     i {
       font-weight: 500;
       font-family: var(--fo3);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       line-height: inherit;
+      color: #848483;
     }
-  }
-  .tbctbl:before {
-    border-radius: 0;
-    font: 800 var(--fs-smaller) var(--fo2);
-    margin-top: 0;
-    padding: 3px 5px;
-    line-height: 100%;
+    u {
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--txt2);
+      text-decoration: underline solid var(--accent) 1px;
+      text-underline-offset: 3px;
+      font-size: var(--fs-smaller);
+      font-family: var(--fo1);
+    }
+    strike {
+      text-transform: uppercase;
+      font: 600 var(--fs-text) var(--fo3);
+      font-style: italic;
+      letter-spacing: 1.5px;
+      color: #999;
+    }
   }
 }
