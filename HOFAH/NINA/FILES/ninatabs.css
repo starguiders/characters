@@ -30,11 +30,13 @@
     background: transparent;
     margin: 0 auto;
     max-width: 85%;
+    padding-top: var(--paddclamp8);
     > em {
-      font: 700 var(--fs-smallest) var(--fo1) !important;
+      font: 500 var(--fs-small) var(--fo3);
+      letter-spacing: 1.5px;
+      color: #848384;
     }
   }
-  .tbrolinfo > em,
   a.mentiontag {
     font: 800 var(--fs-smaller) var(--fo1);
     letter-spacing: 0.5px;
@@ -92,13 +94,6 @@
 
 .postbody .content > div:has(.tabrol2.nina) {
   container: ninapostcont / inline-size;
-}
-
-@media (max-width: 570px) {
-  .tabrol2.nina .tbrolinfo {
-    padding-bottom: var(--padclamp5) !important;
-    min-height: 4.643rem;
-  }
 }
 
 /* TABLILLA DE COMBATE */
