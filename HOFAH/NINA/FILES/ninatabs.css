@@ -75,8 +75,8 @@
       background: transparent !important;
       &.turn-actions {
         h4 {
-          font: 900 var(--fs-bigger) var(--fo1);
-          line-height: 110%;
+          font: 900 clamp(var(--fs-body), 3.5vw, var(--fs-bigger)) var(--fo1);
+          line-height: 150%;
           text-decoration: underline solid 2px var(--accent);
           text-underline-offset: var(--gap0);
           text-transform: uppercase;
@@ -106,6 +106,9 @@
   .tabcomdata > i {
     border-radius: 100%;
     background: transparent;
+    &:before {
+      font-family: var(--fa-family-sharp);
+    }
   }
   .tbcmdtinfo {
     span {
@@ -203,7 +206,7 @@
       text-transform: uppercase;
       font-weight: 800;
       color: var(--txt2);
-      text-decoration: underline solid var(--group) 1px;
+      text-decoration: underline solid var(--accent) 1px;
       text-underline-offset: 3px;
       font-size: var(--fs-smaller);
       font-family: var(--fo1);
