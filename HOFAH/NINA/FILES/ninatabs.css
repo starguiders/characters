@@ -1,0 +1,261 @@
+/* TABLILLA DE ROL */
+
+.tabrol2.nina {
+  background: #000;
+  border: none;
+  container: ninapostcont / inline-size;
+  .tbroltit {
+    min-height: auto !important;
+    gap: var(--gap1);
+    > b {
+      font: 600 var(--fo-h2-clamp) var(--fo1);
+      line-height: 110%;
+      text-decoration: underline solid 2px var(--accent);
+      text-underline-offset: var(--gap0);
+      > i {
+        font-style: normal;
+        font-weight: 900;
+      }
+    }
+    > span {
+      font: 600 var(--fs-small) var(--fo3);
+      letter-spacing: 1.5px;
+      font-style: italic;
+      padding: 0;
+      border: none;
+      line-height: 100%;
+    }
+  }
+  .tbrolinfo {
+    background: transparent;
+    margin: 0 auto;
+    max-width: 85%;
+  }
+  .tbrolinfo > em,
+  a.mentiontag {
+    font: 700 var(--fs-smaller) var(--fo2);
+    letter-spacing: 0.5px;
+    line-height: 100%;
+  }
+  .tbrolcont {
+    font: 300 var(--fs-text) var(--fo4);
+    line-height: 140%;
+    u {
+      text-transform: uppercase;
+      font-family: var(--fo2);
+      font-size: var(--fs-small);
+      font-weight: 800;
+      color: var(--txt1);
+      text-decoration: underline solid var(--group) 1px;
+      text-underline-offset: 3px;
+    }
+    i {
+      color: #888;
+      font-weight: 600;
+    }
+    strike {
+      text-transform: uppercase;
+      font: 600 var(--fs-text) var(--fo3);
+      font-style: italic;
+      letter-spacing: 1.5px;
+      color: #999;
+    }
+    > blockquote {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: var(--border1);
+      border-bottom: var(--border1);
+      font: 300 var(--fs-text) var(--fo4) !important;
+      background: transparent !important;
+    }
+  }
+}
+
+.postbody .content > div:has(.tabrol2.nina) {
+  container: ninapostcont / inline-size;
+}
+
+@media (max-width: 570px) {
+  .tabrol2.nina .tbrolinfo {
+    padding-bottom: 30px !important;
+    min-height: 65px;
+  }
+}
+
+@container ninapostcont (max-width: 450px) {
+  .tabrol2.nina {
+    padding: 0 !important;
+  }
+}
+
+/* TABLILLA DE COMBATE */
+
+#tabcombatpj.nina {
+  background: #000;
+  border: none;
+  .tabcomdata > i {
+    border-radius: 100%;
+    background: transparent;
+  }
+  .tbcmdtinfo {
+    text-transform: uppercase;
+    font: 800 var(--fs-smaller) var(--fo2);
+    line-height: 100%;
+  }
+  .tbcmdtname > b {
+    font: 500 var(--fs-h4) var(--fo1);
+    line-height: 100%;
+    text-shadow: none;
+  }
+  .tbcmdtinfo:before {
+    opacity: 0.7;
+  }
+  .tabcombless {
+    background: var(--back2);
+    border-color: #000;
+    border-radius: 0;
+    outline: 1px solid var(--border1-c);
+    outline-offset: -1px;
+    border-width: 5px;
+  }
+  #tbcmblbar {
+    border-radius: 0;
+    opacity: 0.7;
+  }
+  .tabcomstats > div {
+    border-radius: 0;
+    border-color: var(--border1-c);
+    border-top-color: var(--accent);
+    > b {
+      font: 800 var(--fs-text) var(--fo4);
+      line-height: 100%;
+    }
+    > i {
+      font: 800 var(--fs-small) var(--fo3);
+      line-height: 100%;
+    }
+  }
+  .tabcomcalcs {
+    border-radius: 0;
+    background: #000;
+    border-color: #000;
+    font: 300 var(--fs-text) var(--fo4);
+    line-height: 110%;
+    color: var(--txt3);
+  }
+  .tabcotskills {
+    border-color: var(--border1-c);
+    font: 300 var(--fs-text) var(--fo4);
+    line-height: 125%;
+    h3 {
+      font: 900 var(--fs-bigger) var(--fo1) !important;
+    }
+    h4.post-content {
+      font: 900 var(--fs-body) var(--fo4) !important;
+    }
+  }
+  .tbctbl,
+  .tbctesta {
+    font: 400 var(--fs-text) var(--fo4);
+    line-height: 125%;
+    i {
+      font-weight: 500;
+      font-family: var(--fo3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: inherit;
+    }
+  }
+  .tbctbl:before {
+    border-radius: 0;
+    font: 800 var(--fs-smaller) var(--fo2);
+    margin-top: 0;
+    padding: 3px 5px;
+    line-height: 100%;
+  }
+}
+
+/* TABLILLA DE COMBATE: FULLY LOADED */
+
+.tabcombatfull:has(#tabcombatpj.nina) #tabcombatmn {
+  background: #000;
+  border: none;
+  .tabcomdata > i {
+    border-radius: 100%;
+    background: transparent;
+  }
+  .tbcmdtinfo {
+    text-transform: uppercase;
+    font: 800 var(--fs-smaller) var(--fo2);
+    line-height: 100%;
+  }
+  .tbcmdtname > b {
+    font: 300 var(--fs-bigger) var(--fo1);
+    line-height: 100%;
+    text-shadow: none;
+  }
+  .tabcommlife {
+    border-radius: 0;
+    outline: 1px solid var(--border1-c);
+    outline-offset: -1px;
+    border-width: 5px;
+    border-color: var(--back1);
+    background: var(--back2);
+  }
+  #tbcmmlbar:after {
+    font: 700 var(--fs-small) var(--fo3);
+    letter-spacing: 1px;
+  }
+  .tabcomstats > div {
+    border-radius: 0;
+    border-color: var(--border1-c);
+    border-top-color: var(--accent);
+    > b {
+      font: 800 var(--fs-text) var(--fo4);
+      line-height: 100%;
+    }
+    > i {
+      font: 800 var(--fs-small) var(--fo3);
+      line-height: 100%;
+    }
+  }
+  .tabcomcalcs {
+    border-radius: 0;
+    background: #000;
+    border-color: #000;
+    font: 300 var(--fs-text) var(--fo4);
+    line-height: 110%;
+    color: var(--txt3);
+  }
+  .tabcotskills {
+    border-color: var(--border1-c);
+    font: 300 var(--fs-text) var(--fo4);
+    line-height: 125%;
+    h3 {
+      font: 900 var(--fs-bigger) var(--fo1) !important;
+    }
+    h4.post-content {
+      font: 900 var(--fs-body) var(--fo4) !important;
+    }
+  }
+  .tbctbl,
+  .tbctesta {
+    font: 400 var(--fs-text) var(--fo4);
+    line-height: 125%;
+    i {
+      font-weight: 500;
+      font-family: var(--fo3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: inherit;
+    }
+  }
+  .tbctbl:before {
+    border-radius: 0;
+    font: 800 var(--fs-smaller) var(--fo2);
+    margin-top: 0;
+    padding: 3px 5px;
+    line-height: 100%;
+  }
+}

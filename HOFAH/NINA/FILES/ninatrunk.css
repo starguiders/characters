@@ -1,0 +1,437 @@
+/* GENERAL */
+
+.post:has(#ninabaul) {
+  .postprofile,
+  .phmain,
+  .sigcont {
+    display: none !important;
+  }
+  .postheader {
+    justify-content: flex-end;
+  }
+}
+
+#ninacont {
+  container: ninacont / inline-size;
+  width: 100%;
+}
+
+
+/* BAÚL */
+
+#ninabaul {
+  max-width: 70rem;
+  width: 100%;
+  background: #000;
+  display: grid;
+  gap: 0;
+  grid-template-rows: minmax(12.5rem, auto) 12.857rem calc(
+      clamp(5rem, 7.7vw, 7.7rem) + (var(--paddclamp7) * 2)
+    );
+  grid-template-columns: minmax(21.429rem, 0.9fr) minmax(0, 1fr) 4.286rem;
+  grid-template-areas:
+    "ninabside ninabfacts ninablinks"
+    "ninabside ninabdeets ninablinks"
+    "ninabmusic ninabmusic ninablinks";
+  margin: 0 auto;
+
+  br {
+    display: none !important;
+  }
+  * {
+    transition: 0.6s;
+  }
+  .ninablinks {
+    grid-area: ninablinks;
+    border-left: var(--border1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding: var(--paddclamp8);
+    gap: var(--paddclamp8);
+    > a {
+      text-transform: uppercase;
+      font: 600 var(--fs-bigger) var(--fo2);
+      line-height: 100%;
+      color: var(--txt3);
+      text-decoration: underline solid var(--tgroup) 1px;
+      &:hover {
+        text-decoration-color: var(--group);
+        color: var(--txt1);
+      }
+    }
+    > em {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      flex: 1;
+      text-align: right;
+      text-transform: uppercase;
+      font: 600 var(--fs-text) var(--fo3);
+      font-style: italic;
+      letter-spacing: 2.5px;
+      color: #848484;
+    }
+  }
+  .ninabfacts {
+    grid-area: ninabfacts;
+    display: flex;
+    flex-wrap: wrap;
+    padding: var(--paddclamp5) var(--paddclamp5) var(--paddclamp8);
+    justify-content: center;
+    align-items: center;
+    gap: var(--paddclamp8);
+    container: ninabfacts / inline-size;
+
+    > div {
+      flex: 1 0 21%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      text-transform: uppercase;
+      gap: var(--gap1);
+
+      > strong {
+        font: 900 var(--fs-small) var(--fo4);
+        color: var(--group);
+        line-height: 100%;
+      }
+      > em {
+        font: 500 var(--fs-smaller) var(--fo3);
+        line-height: 100%;
+        border-top: var(--border1);
+        border-bottom: var(--border1);
+        padding: var(--gap1) var(--gap0);
+        width: auto !important;
+        color: #848484;
+        letter-spacing: 1px;
+      }
+    }
+  }
+  .ninabdeets {
+    grid-area: ninabdeets;
+    overflow: auto;
+    border: var(--paddclamp5) solid #000;
+    column-count: 2;
+    border-bottom-width: calc(var(--paddclamp8) / 2);
+    padding-bottom: calc(var(--paddclamp8) / 2);
+    text-align: justify;
+    font: 300 var(--fs-text) var(--fo4);
+    column-rule: var(--border1);
+    column-gap: var(--paddclamp7);
+    column-width: 10.714rem;
+    color: var(--txt2);
+    line-height: 134.5% !important;
+    border-top-width: var(--paddclamp8);
+
+    > b {
+      text-transform: uppercase;
+      font: 900 calc(var(--fs-text) - 0.3rem) var(--fo2);
+      color: #000;
+      background: var(--group);
+      padding: calc(var(--gap0) / 4) var(--gap0);
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--border1-c) transparent;
+      scrollbar-width: thin;
+    }
+  }
+  *::-webkit-scrollbar {
+    width: 1px;
+    height: 1px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border1-c);
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: #000;
+  }
+  .ninabmusic {
+    grid-area: ninabmusic;
+    display: flex;
+    border: var(--paddclamp7) solid #000;
+    border-bottom-width: calc(var(--paddclamp7) / 2);
+    padding-bottom: calc(var(--paddclamp7) / 2);
+    gap: var(--paddclamp7);
+    overflow: auto;
+    justify-content: space-between;
+    align-items: center;
+    > div {
+      width: clamp(4.5rem, 7vw, 7.7rem);
+      height: clamp(4.5rem, 7vw, 7.7rem);
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      &:before {
+        position: absolute;
+        content: "";
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        outline: var(--tborder);
+        outline-offset: calc(var(--gap3) * -1);
+        transition: 0.6s;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        filter: grayscale(1) brightness(0.4);
+        position: absolute;
+        z-index: 0;
+      }
+      a {
+        position: relative;
+        z-index: 2;
+        color: var(--txt1);
+        font-size: var(--fo-h5-clamp);
+      }
+      &:hover {
+        &:before {
+          outline-offset: calc(var(--gap1) * -1);
+        }
+        img {
+          filter: grayscale(0) brightness(0.2);
+        }
+        a {
+          font-size: var(--fo-h4-clamp);
+          &:hover {
+            color: var(--group);
+          }
+        }
+      }
+    }
+  }
+  .ninabside {
+    grid-area: ninabside;
+    position: relative;
+    border-right: var(--border1);
+    border-bottom: var(--border1);
+    > * {
+      margin-right: var(--paddclamp7);
+      margin-bottom: var(--paddclamp7);
+    }
+    > b {
+      position: absolute;
+      z-index: 1;
+      text-transform: lowercase;
+      color: var(--txt1);
+      font: 700 clamp(3.2rem, 5.5vw, 6rem) var(--fo1);
+      bottom: var(--paddclamp7);
+      right: var(--paddclamp7);
+      line-height: 80%;
+      transition-delay: 0.6s;
+    }
+  }
+  .ninabstraits {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - var(--paddclamp7));
+    height: calc(100% - var(--paddclamp7));
+    flex-direction: column;
+    gap: var(--gap4);
+    opacity: 0;
+    transition-delay: 0s;
+    .nbstrbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      > i {
+        flex: 1;
+        display: flex;
+        justify-content: right;
+        align-items: center;
+        > b {
+          width: auto;
+          text-align: right;
+          text-transform: uppercase;
+          font: 800 var(--fs-smallest) var(--fo4);
+          color: var(--back1);
+          background: var(--group);
+          padding: var(--gap0) var(--gap1);
+          letter-spacing: 0.5px;
+          line-height: 100%;
+        }
+      }
+      > div {
+        flex: 1;
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        > em {
+          width: 7.2rem;
+          height: 1.33rem;
+          background: var(--back1);
+          border: 0.49rem solid var(--back1);
+          outline: var(--border1);
+          outline-offset: calc(var(--gap0) * -1);
+          overflow: hidden;
+          position: relative;
+          &:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: var(--tgroup);
+          }
+        }
+      }
+      &:nth-of-type(1) > div > em:before {
+        width: 42%;
+      }
+      &:nth-of-type(2) > div > em:before {
+        width: 60%;
+      }
+      &:nth-of-type(3) > div > em:before {
+        width: 65%;
+      }
+      &:nth-of-type(4) > div > em:before {
+        width: 27%;
+      }
+      &:nth-of-type(5) > div > em:before {
+        width: 90%;
+      }
+      &:nth-of-type(6) > div > em:before {
+        width: 77%;
+      }
+    }
+  }
+  .ninabsimg {
+    background-image: url("https://hofarpg.github.io/hofa-graficos/maple/nina/baul.png");
+    width: calc(100% - var(--paddclamp7));
+    height: calc(100% - var(--paddclamp7));
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(0) brightness(0.8);
+    position: absolute;
+    z-index: 0;
+    transition-delay: 0s;
+  }
+  &:hover {
+    .ninabside {
+      .ninabsimg {
+        filter: grayscale(1) brightness(0.2);
+        transition-delay: 0.6s;
+      }
+      .ninabstraits {
+        opacity: 1;
+        transition-delay: 0.6s;
+      }
+      > b {
+        opacity: 0;
+        transition-delay: 0s;
+      }
+    }
+  }
+}
+
+
+/* MEDIA */
+
+@container ninacont (max-width: 50rem) {
+  #ninabaul {
+    grid-template-rows: 21.429rem 15.714rem minmax(15.714rem, auto);
+    grid-template-columns:
+      minmax(14.286rem, 1fr) calc(
+        clamp(5rem, 7.7vw, 7.7rem) + (var(--paddclamp7) * 2)
+      )
+      4.286rem;
+    grid-template-areas:
+      "ninabside ninabmusic ninablinks"
+      "ninabdeets ninabmusic ninablinks"
+      "ninabfacts ninabmusic ninablinks";
+    .ninabmusic {
+      flex-direction: column;
+      padding-bottom: 0;
+      border-bottom-width: var(--paddclamp7);
+      border-right-width: calc(var(--paddclamp7) / 2);
+      padding-right: calc(var(--paddclamp7) / 2);
+    }
+  }
+}
+
+@container ninacont (max-width: 39.286rem) {
+  #ninabaul {
+    grid-template-rows: 21.429rem auto 12.857rem calc(
+        clamp(5rem, 7.7vw, 7.7rem) + (var(--paddclamp7) * 2)
+      );
+    grid-template-columns: minmax(14.286rem, 1fr) 4.286rem;
+    grid-template-areas:
+      "ninabside ninablinks"
+      "ninabfacts ninablinks"
+      "ninabdeets ninablinks"
+      "ninabmusic ninablinks";
+    .ninabmusic {
+      flex-direction: row;
+      padding-bottom: calc(var(--paddclamp7) / 2);
+      border-bottom-width: calc(var(--paddclamp7) / 2);
+      border-right-width: var(--paddclamp7);
+      padding-right: 0;
+    }
+    .ninabside {
+      border-right: none !important;
+    }
+  }
+}
+
+@container ninacont (max-width: 32.143rem) {
+  #ninabaul {
+    grid-template-rows: auto 21.429rem minmax(15.714rem, auto) 15.714rem calc(
+        clamp(5rem, 7.7vw, 7.7rem) + (var(--paddclamp7) * 2)
+      );
+    grid-template-columns: minmax(14.286rem, 1fr);
+    grid-template-areas:
+      "ninablinks"
+      "ninabside"
+      "ninabfacts"
+      "ninabdeets"
+      "ninabmusic";
+    .ninablinks {
+      flex-direction: row !important;
+      border-left: none !important;
+      border-bottom: var(--border1);
+      margin-bottom: var(--paddclamp7);
+      > em {
+        writing-mode: horizontal-tb !important;
+        text-orientation: mixed !important;
+        line-height: 100% !important;
+      }
+    }
+  }
+}
+
+@container ninacont (max-width: 28.571rem) {
+  #ninabaul {
+    .ninablinks {
+      flex-wrap: wrap;
+      > em {
+        display: none !important;
+      }
+    }
+  }
+}
+
+/* CONTAINERS */
+
+@container ninabfacts (max-width: 26.429rem) {
+  #ninabaul .ninabfacts > div {
+    flex: 1 0 25% !important;
+  }
+}
+
+@container ninabfacts (max-width: 21.429rem) {
+  #ninabaul .ninabfacts > div {
+    flex: 1 0 35% !important;
+  }
+}

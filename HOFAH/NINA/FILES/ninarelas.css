@@ -1,0 +1,304 @@
+/* GENERAL */
+
+.post:has(#ninarelas) {
+  .postprofile,
+  .phmain,
+  .sigcont {
+    display: none !important;
+  }
+  .postheader {
+    justify-content: flex-end;
+  }
+}
+
+#ninacont {
+  container: ninacont / inline-size;
+  width: 100%;
+}
+
+
+/* RELACIONES */
+
+#ninarelas {
+  max-width: 70rem;
+  width: 100%;
+  background: #000;
+  margin: 0 auto;
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(14.286rem, 1fr) 4.286rem;
+  grid-template-areas: "ninacharsrelas ninalegendrelas";
+  br {
+    display: none !important;
+  }
+  * {
+    transition: 0.6s;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--border1-c) transparent;
+      scrollbar-width: thin;
+    }
+  }
+  *::-webkit-scrollbar {
+    width: 1px;
+    height: 1px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border1-c);
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: #000;
+  }
+  .ninarlschars {
+    grid-area: ninacharsrelas;
+    border: 30px solid #000;
+    border-right-width: 15px;
+    padding-right: 15px;
+    height: 495px;
+    overflow: auto;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 20px;
+    justify-content: center;
+    .ninarlcchar {
+      flex: 1 0 31%;
+      justify-content: center;
+      align-items: center;
+      height: 208px;
+      outline: var(--border1);
+      outline-offset: -1px;
+      border: 12px solid #000;
+      position: relative;
+      max-width: 21.429rem;
+      min-width: 14.286rem;
+      padding: 12px;
+      flex-direction: column-reverse;
+      &:before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background: var(--acentito);
+        mix-blend-mode: multiply;
+        opacity: 0;
+      }
+      img {
+        position: absolute;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: grayscale(1);
+      }
+      i {
+        position: absolute;
+        z-index: 1;
+        opacity: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        &:before {
+          content: "X";
+          color: var(--tacentito);
+          font: 300 110px "Font Awesome 6 Sharp";
+          opacity: 0.4;
+          font-style: normal;
+          transition: 0.6s;
+        }
+      }
+      a,
+      em {
+        position: relative;
+        z-index: 2;
+        opacity: 0;
+      }
+      > a {
+        font: 500 22px "Tourney", sans-serif;
+        text-transform: lowercase;
+        color: var(--txt1);
+        line-height: 100%;
+        text-decoration: none !important;
+      }
+      > em {
+        text-transform: uppercase;
+        font: 800 10px "JetBrains Mono", monospace;
+        line-height: 100%;
+        color: #848484;
+        display: block;
+        margin-bottom: 3px;
+        letter-spacing: 0.5px;
+      }
+      &:hover {
+        img {
+          filter: grayscale(1) brightness(0.3);
+        }
+        a,
+        em,
+        i,
+        &:before {
+          opacity: 1;
+          transition: 0.6s;
+        }
+      }
+
+      /* Tipo de relación */
+      &.relcer i:before {
+        content: "\f004";
+      }
+      &.relfam i:before {
+        content: "\f254";
+      }
+      &.reltur i:before {
+        content: "\f806";
+      }
+      &.relotr i:before {
+        content: "\f007";
+      }
+
+      /* Grupos */
+      &.nemesis {
+        --acentito: var(--nemesis);
+        --tacentito: var(--tnemesis);
+      }
+      &.tyche {
+        --acentito: var(--tyche);
+        --tacentito: var(--ttyche);
+      }
+      &.afrodita {
+        --acentito: var(--afrodita);
+        --tacentito: var(--tafrodita);
+      }
+      &.dioniso {
+        --acentito: var(--dioniso);
+        --tacentito: var(--tdioniso);
+      }
+      &.hades {
+        --acentito: var(--hades);
+        --tacentito: var(--thades);
+      }
+      &.hecate {
+        --acentito: var(--hecate);
+        --tacentito: var(--thecate);
+      }
+      &.poseidon {
+        --acentito: var(--poseidon);
+        --tacentito: var(--tposeidon);
+      }
+      &.hypnos {
+        --acentito: var(--hypnos);
+        --tacentito: var(--thypnos);
+      }
+      &.khione {
+        --acentito: var(--khione);
+        --tacentito: var(--tkhione);
+      }
+      &.hebe {
+        --acentito: var(--hebe);
+        --tacentito: var(--thebe);
+      }
+      &.atenea {
+        --acentito: var(--atenea);
+        --tacentito: var(--tatenea);
+      }
+      &.demeter {
+        --acentito: var(--demeter);
+        --tacentito: var(--tdemeter);
+      }
+      &.iris {
+        --acentito: var(--iris);
+        --tacentito: var(--tiris);
+      }
+      &.hermes {
+        --acentito: var(--hermes);
+        --tacentito: var(--thermes);
+      }
+      &.apolo {
+        --acentito: var(--apolo);
+        --tacentito: var(--tapolo);
+      }
+      &.zeus {
+        --acentito: var(--zeus);
+        --tacentito: var(--tzeus);
+      }
+      &.hefesto {
+        --acentito: var(--hefesto);
+        --tacentito: var(--thefesto);
+      }
+      &.ares {
+        --acentito: var(--ares);
+        --tacentito: var(--tares);
+      }
+    }
+  }
+  .ninarlslege {
+    grid-area: ninalegendrelas;
+    border-left: var(--border1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding: 15px;
+    gap: 15px;
+    a {
+      text-transform: uppercase;
+      font-size: 20px;
+      line-height: 100%;
+      color: var(--group);
+      text-decoration: none !important;
+      cursor: var(--crs1);
+      &:hover {
+        color: var(--txt1);
+      }
+    }
+    > em {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      flex: 1;
+      text-align: right;
+      text-transform: uppercase;
+      font: 600 13px "Sofia Sans Condensed";
+      font-style: italic;
+      letter-spacing: 2.5px;
+      color: #848484;
+    }
+  }
+}
+
+/* MEDIA */
+
+@container ninacont (max-width: 450px) {
+  #ninarelas {
+    grid-template-rows: 4.286rem auto;
+    grid-template-columns: auto;
+    grid-template-areas:
+      "ninalegendrelas"
+      "ninacharsrelas";
+    .ninarlslege {
+      flex-flow: row wrap;
+      border-left: none;
+      border-bottom: var(--border1);
+      > em {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        line-height: 100%;
+      }
+    }
+    .ninarlschars {
+      height: 725px;
+      .ninarlcchar {
+        flex: 1 0 100%;
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+@container ninacont (max-width: 400px) {
+  #ninarelas .ninarlslege > em {
+    display: none !important;
+  }
+}
