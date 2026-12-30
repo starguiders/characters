@@ -83,6 +83,8 @@
         color: var(--txt1);
         text-decoration: underline solid var(--group) 1px;
         text-underline-offset: 3px;
+        vertical-align: 0.1rem;
+        line-height: 130%;
       }
       strike {
         text-transform: uppercase;

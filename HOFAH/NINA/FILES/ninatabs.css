@@ -45,6 +45,17 @@
   .tbrolcont {
     font: 300 var(--fs-body) var(--fo4);
     line-height: 140%;
+    em {
+      text-transform: uppercase;
+      font: 700 var(--fs-smallest) var(--fo1) !important;
+      color: var(--back1);
+      letter-spacing: 0.5px;
+      text-decoration: none !important;
+      background-color: var(--group);
+      padding: 0.05rem var(--gap0);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
     u {
       text-transform: uppercase;
       font-weight: 800;
@@ -53,10 +64,22 @@
       text-underline-offset: 3px;
       font-size: var(--fs-smaller);
       font-family: var(--fo1);
+      vertical-align: 0.1rem;
+      line-height: 130%;
     }
     i {
       color: #888;
       font-weight: 600;
+    }
+    a:not(.mentiontag) {
+      font-weight: 800;
+      &:after {
+        content: " \f35d";
+        font: var(--fo-icon1);
+        font-family: var(--fa-family-sharp);
+        font-size: var(--fs-smaller);
+        font-weight: 900;
+      }
     }
     strike {
       text-transform: uppercase;

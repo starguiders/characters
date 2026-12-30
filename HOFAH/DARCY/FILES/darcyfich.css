@@ -1,10 +1,10 @@
 /* EXPEDIENTE */
 
 #expedtab.darcy {
-  .expzone:not([data-tab="rpg"]) {
+  .expzone:not([data-tab="rpg"], [data-tab="dat"]) {
     font-family: var(--fo2);
     font-weight: 300;
-    font-size: 12.5px;
+    font-size: var(--fs-text);
     line-height: 145% !important;
   }
   .expbigtitle {
@@ -16,7 +16,7 @@
     width: 100%;
     min-height: 100%;
     position: relative;
-    gap: 14px;
+    gap: var(--gap4);
     br {
       display: none !important;
     }
@@ -27,23 +27,24 @@
     > i {
       position: absolute;
       z-index: 0;
-      font-size: 300px;
+      font-size: clamp(14.5rem, 25vw, 24rem);
       color: #fff;
       opacity: 0.07;
     }
     > strong {
       text-transform: uppercase;
       line-height: 90% !important;
-      font: 900 80px var(--fo1);
+      font: 900 clamp(var(--fs-h4), 7.7vw, 5.7rem) var(--fo1);
       color: transparent !important;
-      text-shadow: 3px 3px 0px var(--tgroup);
-      -webkit-text-stroke: 0.7px var(--txt1);
+      text-shadow: clamp(0.04rem, 0.3vw, 0.22rem) clamp(0.04rem, 0.3vw, 0.22rem)
+        0px var(--tgroup);
+      -webkit-text-stroke: 0.05rem var(--txt1);
     }
     > em {
       text-transform: uppercase;
-      font: normal 500 9.5px var(--fo1);
+      font: normal 500 var(--fs-smallest) var(--fo1);
       letter-spacing: 3px;
-      color: var(--txt4);
+      color: rgb(from var(--txt4) r g b / 70%);
       text-decoration: underline dotted var(--tgroup) 1px;
       text-underline-offset: 4px;
       line-height: 200% !important;
@@ -55,12 +56,12 @@
   }
   .exptitle {
     &:empty {
-      height: 50px;
-      width: 50px !important;
+      height: 3.5rem;
+      width: 3.5rem !important;
       &:before,
       &:after {
         content: "";
-        height: 50px;
+        height: 3.5rem;
         width: 1px;
         background: var(--group);
         position: absolute;
@@ -72,34 +73,34 @@
         transform: rotate(-45deg);
       }
     }
-    :has(strong, em) {
+    &:has(strong, em) {
       width: fit-content !important;
       border-top: var(--border2);
       border-bottom: var(--border2);
-      padding: 15px 20px;
+      padding: var(--gap5) var(--padd0);
     }
-    :has(b) {
+    &:has(b) {
       width: fit-content !important;
       background: #101010;
-      padding: 12px 14px;
+      padding: var(--gap3) var(--gap4);
       border-right: 1px dotted var(--group);
       border-left: 1px dotted var(--group);
       color: var(--group);
     }
     strong {
       text-transform: lowercase !important;
-      font: italic 900 27px var(--fo3);
+      font: italic 900 var(--fs-h3) var(--fo3);
       letter-spacing: -2.9px;
       word-spacing: 3px;
       line-height: 90% !important;
     }
     em {
       text-transform: uppercase !important;
-      font: normal 700 9px var(--fo1) !important;
+      font: normal 700 0.7rem var(--fo1) !important;
       letter-spacing: 2px;
     }
     b {
-      font: normal 700 10px var(--fo1) !important;
+      font: normal 700 var(--fs-smallest) var(--fo1) !important;
       line-height: 100% !important;
       text-decoration: none !important;
       text-underline-offset: 0px !important;
@@ -115,20 +116,20 @@
     }
   }
   .colu {
-    column-gap: 35px !important;
+    column-gap: var(--paddclamp5) !important;
     column-rule: var(--border2) !important;
     hyphens: auto;
     &.col3 {
       > em {
         text-transform: uppercase;
-        font: italic 900 13px var(--fo2);
+        font: italic 900 1.25rem var(--fo2);
         letter-spacing: -1px;
         float: left;
         border-top: var(--border2);
         border-bottom: var(--border2);
-        padding: 5px 9px;
-        margin-top: 3px;
-        margin-right: 8px;
+        padding: 0.36rem var(--gap1);
+        margin-top: 0.25rem;
+        margin-right: var(--gap2);
         color: var(--group);
         &:nth-of-type(even) {
           color: var(--tgroup);
@@ -138,16 +139,16 @@
   }
   .darcyweapbox {
     width: 100%;
-    padding: 22px 25px;
+    padding: var(--paddclamp7) var(--paddclamp6);
     background: #101010;
     border-left: 1px dotted var(--group);
     border-right: 1px dotted var(--group);
     display: inline-block;
-    margin-bottom: 11px;
+    margin-bottom: var(--gap2);
     > em {
-      font-size: 53px;
+      font-size: 3.77rem;
       float: left;
-      margin-right: 15px;
+      margin-right: var(--gap5);
       color: var(--group);
     }
   }
@@ -156,28 +157,28 @@
     strong {
       text-transform: uppercase;
       color: var(--group);
-      font: normal 800 13px var(--fo1);
+      font: normal 800 var(--fs-small) var(--fo1);
     }
     i {
-      color: var(--txt4);
+      color: rgb(from var(--txt4) r g b / 70%);
       font-weight: 800;
       letter-spacing: -0.5px;
       text-transform: lowercase;
     }
     u {
       text-transform: uppercase;
-      font: 700 10px var(--fo1);
+      font: 700 var(--fs-smallest) var(--fo1);
       color: var(--back1);
       letter-spacing: 1px;
       text-decoration: none !important;
       background-color: var(--tgroup);
-      padding: 1px 3px;
+      padding: 0.05rem var(--gap0);
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
     }
     strike {
       text-transform: uppercase;
-      font: italic 900 11px var(--fo2);
+      font: italic 900 var(--fs-smaller) var(--fo2);
       letter-spacing: -1px;
       text-decoration: line-through solid var(--group) 1px;
       color: #7a7a7a;
@@ -185,16 +186,12 @@
   }
 }
 
-
 /* MEDIA */
 
-@media (max-width: 900px) {
-  .expbigtitle > strong {
-    font-size: 50px;
-  }
-}
-@media (max-width: 500px) {
-  .expbigtitle > i {
-    font-size: 250px;
+@media (max-width: 800px) {
+  #expedtab.darcy {
+    .expbigtitle {
+      min-height: clamp(14.5rem, 25vw, 24rem) !important;
+    }
   }
 }
