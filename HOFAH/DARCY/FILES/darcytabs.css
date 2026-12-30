@@ -4,6 +4,7 @@
   border-left: none;
   border-right: none;
   border-color: var(--border2-c);
+  border-width: 1px;
   .tbroltit {
     gap: var(--gap4);
     flex-direction: column-reverse;
@@ -93,11 +94,12 @@
     a:not(.mentiontag) {
       font-weight: 800;
       letter-spacing: -1px;
-      &::after {
+      &:after {
         content: " \f35d";
         font: var(--fo-icon1);
         font-size: var(--fs-smaller);
         font-weight: 900;
+        letter-spacing: 0;
       }
     }
     a.mentiontag {
