@@ -101,10 +101,10 @@
         margin-bottom: calc(var(--paddclamp8) / 2);
         h4 {
           font: 900 clamp(var(--fs-body), 3.5vw, var(--fs-bigger)) var(--fo1);
-          line-height: 150%;
-          text-decoration: underline solid 2px var(--accent);
-          text-underline-offset: var(--gap0);
+          line-height: 100%;
+          text-decoration: none !important;
           text-transform: uppercase;
+          color: var(--group);
         }
         > strong {
           font-family: var(--fo1);
