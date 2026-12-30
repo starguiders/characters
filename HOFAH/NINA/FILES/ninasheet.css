@@ -1,222 +1,392 @@
-/* TABLILLA DE ROL */
+/* GENERAL */
 
-.tabrol2.nina {
+.post:has(#ninasheet) {
+  .postprofile,
+  .phmain,
+  .sigcont {
+    display: none !important;
+  }
+  .postheader {
+    justify-content: flex-end;
+  }
+}
+
+#ninacont {
+  container: ninacont / inline-size;
+  width: 100%;
+}
+
+/* HOJA RPG */
+
+#ninasheet {
+  max-width: 70rem;
+  width: 100%;
   background: #000;
-  border: none;
-  container: ninapostcont / inline-size;
-  .tbroltit {
-    min-height: auto !important;
-    gap: var(--gap1);
-    > b {
-      font: 600 var(--fo-h2-clamp) var(--fo1);
-      line-height: 110%;
-      text-decoration: underline solid 2px var(--accent);
-      text-underline-offset: var(--gap0);
-      > i {
-        font-style: normal;
+  margin: 0 auto;
+  display: grid;
+  gap: 0;
+  grid-template-columns:
+    minmax(14.286rem, 1fr) 1px minmax(14.286rem, 0.55fr)
+    4.286rem;
+  grid-template-rows: 6.429rem 11.786rem 17.143rem;
+  grid-template-areas:
+    "ninastatssheet ninalinesheet ninatodosheet ninalegesheet"
+    "ninadeetssheet ninalinesheet ninatodosheet ninalegesheet"
+    "ninarulessheet ninalinesheet ninatodosheet ninalegesheet";
+  br {
+    display: none !important;
+  }
+  * {
+    transition: 0.6s;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--border1-c) transparent;
+      scrollbar-width: thin;
+    }
+  }
+  *::-webkit-scrollbar {
+    width: 1px;
+    height: 1px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border1-c);
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: #000;
+  }
+  .ninasheetline {
+    grid-area: ninalinesheet;
+    background: var(--border1-c);
+    margin: var(--paddclamp5) 0;
+  }
+  .ninasheetstats {
+    grid-area: ninastatssheet;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--paddclamp5) var(--paddclamp5) calc(var(--paddclamp5) / 2);
+    gap: calc(var(--paddclamp5) / 2);
+    > em {
+      text-transform: uppercase;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      font: 700 var(--fs-text) var(--fo4);
+      color: var(--txt1);
+      flex: 1;
+      align-self: stretch;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      > b {
+        position: absolute;
+        z-index: 1;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        border-left: 1px solid #ffffff26;
+        border-right: 1px solid #ffffff26;
+        line-height: 100%;
+        padding: var(--gap0) var(--gap2);
+      }
+      > span {
+        position: relative;
+        z-index: 0;
+        font-size: var(--fs-h2);
+        font-family: var(--fo1);
+        color: var(--group);
+        opacity: 0.3;
+        line-height: 100%;
+      }
+    }
+  }
+  .ninasheetdeets {
+    padding: calc(var(--paddclamp5) / 2) var(--paddclamp5) var(--paddclamp5);
+    grid-area: ninadeetssheet;
+    gap: var(--paddclamp7);
+    flex-wrap: wrap;
+    > em {
+      flex: 1 0 30%;
+      border-top: var(--border1);
+      border-bottom: var(--border1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--gap2);
+      gap: var(--gap0);
+      text-transform: uppercase;
+      color: #848484;
+      font: 400 var(--fs-small) var(--fo3);
+      letter-spacing: 1px;
+
+      > b {
+        color: var(--group);
         font-weight: 900;
       }
     }
-    > span {
-      font: 600 var(--fs-small) var(--fo3);
-      letter-spacing: 1.5px;
-      font-style: italic;
-      padding: 0;
-      border: none;
-      line-height: 100%;
+  }
+  .ninasheetrules {
+    grid-area: ninarulessheet;
+    overflow: auto;
+    border: var(--paddclamp5) solid #000;
+    border-top-width: 0;
+    border-right-width: calc(var(--paddclamp5) / 2);
+    padding-right: calc(var(--paddclamp5) / 2);
+    text-align: justify;
+    font: 300 var(--fs-text) var(--fo4);
+    color: var(--txt2);
+    line-height: 144.3%;
+    letter-spacing: 0.1px;
+
+    > b {
+      color: var(--tgroup);
+      float: left;
+      font: 800 var(--fs-h5) var(--fo2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: calc(var(--fs-h5) * 2);
+      border-right: var(--border1);
+      padding-right: var(--gap3);
+      margin-right: var(--gap3);
     }
-  }
-  .tbrolinfo {
-    background: transparent;
-    margin: 0 auto;
-    max-width: 85%;
-    padding-top: var(--paddclamp8);
-    > em {
-      font: 500 var(--fs-small) var(--fo3);
-      letter-spacing: 1.5px;
-      color: #848384;
-    }
-  }
-  a.mentiontag {
-    font: 800 var(--fs-smaller) var(--fo1);
-    letter-spacing: 0.5px;
-    line-height: 100%;
-  }
-  .tbrolcont {
-    font: 300 var(--fs-body) var(--fo4);
-    line-height: 140%;
-    u {
+    > strong {
       text-transform: uppercase;
-      font-weight: 800;
-      color: var(--txt2);
-      text-decoration: underline solid var(--group) 1px;
-      text-underline-offset: 3px;
-      font-size: var(--fs-smaller);
-      font-family: var(--fo1);
+      font-weight: 900;
+      font-size: var(--fs-small);
     }
-    i {
-      color: #888;
-      font-weight: 600;
+    > i {
+      font-style: italic;
+      color: #848484;
+      font-weight: 400;
+    }
+    > u,
+    strike {
+      text-decoration-color: var(--group);
+      text-transform: uppercase;
+      font: 800 var(--fs-smaller) var(--fo1);
+    }
+    > u {
+      color: var(--txt1);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
     }
     strike {
+      color: var(--txt4);
+      text-decoration-thickness: 2px;
+      font-style: italic;
+    }
+    > br {
+      display: initial !important;
+    }
+  }
+  .ninasheettodo {
+    grid-area: ninatodosheet;
+    overflow: auto;
+    border: var(--paddclamp5) solid #000;
+    border-right-width: calc(var(--paddclamp5) / 2);
+    padding-right: calc(var(--paddclamp5) / 2);
+    gap: var(--gap2);
+    > h4 {
+      text-transform: lowercase;
+      font: 600 var(--fo-h3-clamp) var(--fo1);
+      color: var(--txt1);
+      margin: 0 !important;
+      line-height: 100%;
+      &:not(:first-of-type) {
+        margin-top: var(--paddclamp8) !important;
+      }
+    }
+    > div {
+      position: relative;
+      display: block;
+      text-transform: uppercase;
+      > i {
+        font: 300 var(--fs-smallest) var(--fa-family-sharp);
+        color: var(--txt1);
+        margin-right: var(--gap1);
+      }
+      &.nstdcomp > i:before {
+        content: "\f00c";
+      }
+      &.nstdproc > i:before {
+        content: "\e1d4";
+      }
+      &.nstdinco > i:before {
+        content: "\e59b";
+      }
+      > b {
+        font: 900 var(--fs-text) var(--fo4);
+        color: var(--group);
+        line-height: 100%;
+        margin-bottom: -1px !important;
+      }
+      > em {
+        display: block;
+        border-left: var(--border1);
+        font: 500 var(--fs-smaller) var(--fo3);
+        color: #848484;
+        letter-spacing: 1px;
+        padding: 0.05rem 0 0.05rem var(--gap2);
+        line-height: 130%;
+        margin-top: var(--gap0);
+
+        > a {
+          text-decoration: none !important;
+          background: var(--group);
+          color: #000;
+          font-weight: 800;
+          padding: 0 var(--gap0);
+          font-size: var(--fs-smallest);
+          box-decoration-break: clone;
+        }
+      }
+    }
+  }
+  .ninasheetlege {
+    grid-area: ninalegesheet;
+    border-left: var(--border1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding: var(--paddclamp8);
+    gap: var(--paddclamp8);
+    a {
+      text-transform: uppercase;
+      font-size: var(--fs-h5);
+      line-height: 100%;
+      color: var(--group);
+      text-decoration: none !important;
+      cursor: var(--crs1);
+      &:hover {
+        color: var(--txt1);
+      }
+    }
+    > em {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      flex: 1;
+      text-align: right;
       text-transform: uppercase;
       font: 600 var(--fs-text) var(--fo3);
       font-style: italic;
-      letter-spacing: 1.5px;
-      color: #999;
+      letter-spacing: 2.5px;
+      color: #848484;
     }
-    > blockquote {
-      border-radius: 0;
+  }
+}
+
+/* MEDIA */
+
+@container ninacont (max-width: 64.286rem) {
+  #ninasheet {
+    grid-template-rows: 12.857rem auto 17.143rem;
+    grid-template-columns:
+      minmax(14.286rem, 1fr) 1px minmax(14.286rem, 0.65fr)
+      4.286rem;
+    .ninasheetstats {
+      flex-wrap: wrap;
+      > em {
+        flex: 1 0 25%;
+      }
+    }
+    .ninasheetdeets {
+      height: auto;
+      > em {
+        flex: 1 0 40%;
+      }
+    }
+    .ninasheettodo {
+      height: 46.429rem;
+    }
+  }
+}
+
+@container ninacont (max-width: 46.429rem) {
+  #ninasheet {
+    grid-template-columns: minmax(14.286rem, 1fr) 1px 9.286rem 4.286rem;
+    grid-template-rows: 15.714rem auto auto;
+    grid-template-areas:
+      "ninarulessheet ninalinesheet ninastatssheet ninalegesheet"
+      "ninadeetssheet ninalinesheet ninastatssheet ninalegesheet"
+      "ninatodosheet ninalinesheet ninastatssheet ninalegesheet";
+    .ninasheetstats {
+      flex-flow: column nowrap;
+      padding-bottom: var(--paddclamp5);
+      > em {
+        flex: 1;
+      }
+    }
+    .ninasheetrules {
+      border-top-width: var(--paddclamp5);
+      border-bottom-width: calc(var(--paddclamp5) / 2);
+    }
+    .ninasheetdeets {
+      padding-bottom: 0;
+    }
+    .ninasheettodo {
+      height: 20.357rem;
+      border-bottom-width: var(--paddclamp5);
+    }
+  }
+}
+
+@container ninacont (max-width: 39.286rem) {
+  #ninasheet {
+    grid-template-columns: minmax(14.286rem, 1fr) 4.286rem;
+    grid-template-rows: auto 15.714rem auto 1px auto;
+    grid-template-areas:
+      "ninastatssheet ninalegesheet"
+      "ninadeetssheet ninalegesheet"
+      "ninarulessheet ninalegesheet"
+      "ninalinesheet ninalegesheet"
+      "ninatodosheet ninalegesheet";
+    .ninasheetstats {
+      flex-flow: row wrap;
+      padding-bottom: calc(var(--paddclamp5) / 2) !important;
+      > em {
+        flex: 1 0 30%;
+      }
+    }
+    .ninasheetrules {
+      height: 16.4em;
+      border-bottom-width: var(--paddclamp5);
+    }
+    .ninasheetline {
+      margin: 0 var(--paddclamp5);
+    }
+  }
+}
+
+@container ninacont (max-width: 32.143rem) {
+  #ninasheet {
+    grid-template-columns: minmax(14.286rem, 1fr);
+    grid-template-rows: 4.286rem auto 15.714rem auto 1px auto;
+    grid-template-areas:
+      "ninalegesheet"
+      "ninastatssheet"
+      "ninadeetssheet"
+      "ninarulessheet"
+      "ninalinesheet"
+      "ninatodosheet";
+    .ninasheetlege {
+      flex-flow: row wrap;
       border-left: none;
-      border-right: none;
-      border-top: var(--border1);
       border-bottom: var(--border1);
-      font: 300 var(--fs-text) var(--fo4) !important;
-      background: transparent !important;
-      &.turn-actions {
-        h4 {
-          font: 900 var(--fs-bigger) var(--fo1);
-          line-height: 110%;
-          text-decoration: underline solid 2px var(--accent);
-          text-underline-offset: var(--gap0);
-          text-transform: uppercase;
-        }
-        > strong {
-          font-family: var(--fo1);
-        }
-        .gd-name {
-          font-weight: 900;
-        }
+      > em {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        line-height: 100%;
       }
     }
   }
 }
 
-.postbody .content > div:has(.tabrol2.nina) {
-  container: ninapostcont / inline-size;
-}
-
-/* TABLILLAS DE COMBATE */
-
-.tabcombatfull.nina #tabcombatmn,
-.tabcombatfull.nina #tabcombatpj,
-#tabcombatpj.nina {
-  background: #000;
-  border: none;
-  .tabcomdata > i {
-    border-radius: 100%;
-    background: transparent;
-    &:before {
-      font-family: var(--fa-family-sharp);
-    }
-  }
-  .tbcmdtinfo {
-    span {
-      text-transform: uppercase;
-      font: 900 var(--fs-smaller) var(--fo1);
-      line-height: 100%;
-    }
-  }
-  .tbcmdtname > b {
-    line-height: 100%;
-    text-shadow: none;
-    font-weight: 900;
-    font-family: var(--fo1);
-    font-size: var(--fo-h4-clamp);
-  }
-  .tbcmdtinfo:before {
-    opacity: 0.7;
-  }
-  .tabcombless {
-    background: var(--back2);
-    border-color: #000;
-    border-radius: 0;
-    outline: 1px solid var(--border1-c);
-    outline-offset: -1px;
-    border-width: var(--gap0);
-  }
-  #tbcmblbar {
-    border-radius: 0;
-    opacity: 0.7;
-  }
-  .tabcommlife {
-    border-radius: 0;
-    outline: 1px solid var(--border1-c);
-    outline-offset: -1px;
-    border-width: var(--gap1);
-    border-color: var(--back1);
-    background: var(--back2);
-  }
-  #tbcmmlbar:after {
-    font: 700 var(--fs-smaller) var(--fo3);
-    letter-spacing: 1px;
-  }
-  .tabcomstats > div {
-    border-radius: 0;
-    border-color: var(--border1-c);
-    border-top-color: var(--accent);
-    > b {
-      font: 800 var(--fs-text) var(--fo4);
-      line-height: 100%;
-    }
-    > i {
-      font: 800 var(--fs-small) var(--fo3);
-      line-height: 100%;
-    }
-  }
-  .tabcomcalcs {
-    border-radius: 0;
-    background: #000;
-    border-color: #000;
-    font: 300 var(--fs-text) var(--fo4);
-    line-height: 115%;
-    color: var(--txt3);
-  }
-  .tabcotskills {
-    border-color: var(--border1-c);
-    font: 300 var(--fs-text) var(--fo4);
-    line-height: 125%;
-    h3 {
-      font: 900 var(--fs-bigger) var(--fo1) !important;
-    }
-    h4.post-content {
-      font: 900 var(--fs-body) var(--fo4) !important;
-    }
-  }
-  .tbctbl,
-  .tbctesta {
-    font: 400 var(--fs-text) var(--fo4);
-    line-height: 135%;
-    &:before {
-      border-radius: 0 !important;
-      font: 800 var(--fs-smallest) var(--fo1);
-      margin-top: 0;
-      padding: 0.25rem var(--gap1);
-      line-height: 100%;
-    }
-    i {
-      font-weight: 500;
-      font-family: var(--fo3);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      line-height: inherit;
-      color: #848483;
-    }
-    u {
-      text-transform: uppercase;
-      font-weight: 800;
-      color: var(--txt2);
-      text-decoration: underline solid var(--accent) 1px;
-      text-underline-offset: 3px;
-      font-size: var(--fs-smaller);
-      font-family: var(--fo1);
-    }
-    strike {
-      text-transform: uppercase;
-      font: 600 var(--fs-text) var(--fo3);
-      font-style: italic;
-      letter-spacing: 1.5px;
-      color: #999;
-    }
+@container ninacont (max-width: 28.571rem) {
+  #ninasheet .ninasheetlege > em {
+    display: none !important;
   }
 }
